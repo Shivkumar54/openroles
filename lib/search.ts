@@ -9,13 +9,17 @@ import type { Company, JobResult, SearchEvent } from "./types";
  * Never throws: failures are counted and reported in the final "done" event.
  * Stops waiting at SEARCH.deadlineMs; slow boards keep loading in the background to warm the cache.
  */
-export async function* runSearch(q: MatchQuery, opts: { companies?: Company[]; signal?: AbortSignal } = {}): AsyncGenerator<SearchEvent> {
+export async function* runSearch(
+  q: MatchQuery,
+  opts: { companies?: Company[]; signal?: AbortSignal } = {},
+): AsyncGenerator<SearchEvent> {
   const started = Date.now();
   const companies = opts.companies ?? COMPANIES;
   const total = companies.length;
   yield { type: "start", total };
 
-  const titleOk = (t: string) => q.role.include.test(t) && !(q.role.exclude && q.role.exclude.test(t));
+  const titleOk = (t: string) =>
+    q.role.include.test(t) && !(q.role.exclude && q.role.exclude.test(t));
   const queue: SearchEvent[] = [];
   let wake: (() => void) | null = null;
   const push = (e: SearchEvent) => {
@@ -23,7 +27,10 @@ export async function* runSearch(q: MatchQuery, opts: { companies?: Company[]; s
     wake?.();
   };
 
-  let checked = 0, failed = 0, matches = 0, pending = total;
+  let checked = 0,
+    failed = 0,
+    matches = 0,
+    pending = total;
   const seen = new Set<string>();
   let lastProgress = 0;
 
@@ -78,5 +85,13 @@ export async function* runSearch(q: MatchQuery, opts: { companies?: Company[]; s
     wake = null;
   }
   while (queue.length) yield queue.shift()!;
-  yield { type: "done", checked, total, failed, timedOut: pending, matches, tookMs: Date.now() - started };
+  yield {
+    type: "done",
+    checked,
+    total,
+    failed,
+    timedOut: pending,
+    matches,
+    tookMs: Date.now() - started,
+  };
 }
