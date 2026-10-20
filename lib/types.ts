@@ -1,4 +1,11 @@
-export type Ats = "greenhouse" | "lever" | "ashby" | "workday";
+export type Ats =
+  | "greenhouse"
+  | "lever"
+  | "ashby"
+  | "workday"
+  | "smartrecruiters"
+  | "workable"
+  | "recruitee";
 export type WorkMode = "remote" | "hybrid" | "onsite";
 
 /** A job as kept in the server cache (compact; descriptions trimmed). */
@@ -50,5 +57,13 @@ export type SearchEvent =
   | { type: "start"; total: number }
   | { type: "progress"; checked: number; total: number; matches: number }
   | { type: "jobs"; jobs: JobResult[] }
-  | { type: "done"; checked: number; total: number; failed: number; timedOut: number; matches: number; tookMs: number }
+  | {
+      type: "done";
+      checked: number;
+      total: number;
+      failed: number;
+      timedOut: number;
+      matches: number;
+      tookMs: number;
+    }
   | { type: "error"; code: string; message: string };

@@ -18,18 +18,44 @@ export function postedLabel(iso: string): string {
 }
 
 export function shortDate(ms: number): string {
-  return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: new Date(ms).getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+  return new Date(ms).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year:
+      new Date(ms).getFullYear() === new Date().getFullYear()
+        ? undefined
+        : "numeric",
+  });
 }
 
 export function clock(ms: number): string {
-  return new Date(ms).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+  return new Date(ms).toLocaleTimeString("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 export function countdown(sec: number): string {
   const s = Math.max(0, Math.ceil(sec));
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
-  return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}:${String(r).padStart(2, "0")}`;
+  const h = Math.floor(s / 3600),
+    m = Math.floor((s % 3600) / 60),
+    r = s % 60;
+  return h
+    ? `${h}h ${String(m).padStart(2, "0")}m`
+    : `${m}:${String(r).padStart(2, "0")}`;
 }
 
-export const BOARD_NAME = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", workday: "Workday" } as const;
-export const MODE_NAME = { remote: "Remote", hybrid: "Hybrid", onsite: "Onsite" } as const;
+export const BOARD_NAME = {
+  greenhouse: "Greenhouse",
+  lever: "Lever",
+  ashby: "Ashby",
+  workday: "Workday",
+  smartrecruiters: "SmartRecruiters",
+  workable: "Workable",
+  recruitee: "Recruitee",
+} as const;
+export const MODE_NAME = {
+  remote: "Remote",
+  hybrid: "Hybrid",
+  onsite: "Onsite",
+} as const;

@@ -27,9 +27,9 @@ export const SEARCH = {
   /** Max matches streamed for one search, so the browser can pick the best 100. */
   maxStreamed: 300,
   /** Outbound requests in flight at once, per server instance. */
-  concurrency: 16,
+  concurrency: 24,
   /** Per-attempt timeout for a careers-page request. */
-  requestTimeoutMs: 8_000,
+  requestTimeoutMs: 12_000,
   /** Retries after the first attempt (network errors, timeouts, 429, 5xx only). */
   retries: 2,
   retryBaseDelayMs: 300,
@@ -69,4 +69,5 @@ export const REQUEST = {
 /** Day-limit windows reset at midnight India time. */
 export const TIMEZONE_OFFSET_MIN = 330;
 
-export const USER_AGENT = "openroles/1.0 (job search; reads public job board feeds)";
+export const USER_AGENT =
+  "openroles/1.0 (job search; reads public job board feeds)";
